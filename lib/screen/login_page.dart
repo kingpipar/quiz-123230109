@@ -33,7 +33,9 @@ class _LoginPageState extends State<LoginPage> {
     if (username == '109' && password == '109') {
       Navigator.pushReplacement(
         context,
-        MaterialPageRoute(builder: (context) => const PostListPage()),
+        MaterialPageRoute(
+          builder: (context) => PostListPage(username: username),
+        ),
       );
     } else {
       _showError('Username atau Password salah!');
@@ -50,35 +52,31 @@ class _LoginPageState extends State<LoginPage> {
     );
   }
 
-@override
+  @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white60,
       appBar: AppBar(
-        backgroundColor:  Color.fromARGB(255, 88, 84, 86),
+        backgroundColor: Color.fromARGB(255, 88, 84, 86),
         foregroundColor: Colors.white,
         title: Text('Login Page'),
         centerTitle: true,
       ),
       body: Center(
         child: SingleChildScrollView(
-          padding:  EdgeInsets.all(24.0),
+          padding: EdgeInsets.all(24.0),
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Image.asset(
-                'assets/ze.gif',
-                width: 20,
-                height: 490,
-              ),
+              Image.asset('assets/ze.gif', width: 20, height: 490),
               const SizedBox(height: 32),
               TextField(
                 controller: _usernameController,
                 decoration: InputDecoration(
                   labelText: 'Username',
                   border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(10)
+                    borderRadius: BorderRadius.circular(10),
                   ),
                 ),
               ),
@@ -89,7 +87,7 @@ class _LoginPageState extends State<LoginPage> {
                 decoration: InputDecoration(
                   labelText: 'Password',
                   border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(10)
+                    borderRadius: BorderRadius.circular(10),
                   ),
                 ),
               ),
@@ -99,7 +97,10 @@ class _LoginPageState extends State<LoginPage> {
                 style: ElevatedButton.styleFrom(
                   backgroundColor: const Color.fromARGB(255, 122, 115, 118),
                   foregroundColor: Colors.white,
-                  padding: const EdgeInsets.symmetric(horizontal: 40, vertical: 16),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 40,
+                    vertical: 16,
+                  ),
                 ),
                 child: const Text('Masuk'),
               ),

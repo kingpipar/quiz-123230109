@@ -4,8 +4,8 @@ class Post {
   final String title;
   final String content;
   final String imageUrl;
-  final int upvotes;
-  final int downvotes;
+  int upvotes;
+  int downvotes;
   final List<String> comments;
 
   Post({
